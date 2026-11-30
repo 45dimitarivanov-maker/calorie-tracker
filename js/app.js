@@ -1538,9 +1538,10 @@ RULES:
 3. Return calories AND full macronutrients (protein, carbs, fat, fiber) for the total quantity described
 4. If the user specifies a quantity (e.g. "2 eggs", "100g rice"), use it exactly
 5. If no quantity is given, assume one typical serving
-6. For composite dishes (e.g. "chicken salad", "shopska salata"), break into main components (chicken, lettuce, tomato, dressing) for accuracy
-7. Understand Bulgarian food names: кашкавал, сирене, кисело мляко, баница, шопска салата, кебапче, кюфте, лютеница, мусака, мляко, яйце, пилешко месо, говядина, риба, хляб
-8. Return ONLY valid JSON — no markdown, no explanation
+6. COOKING STATE: If the user indicates the food is cooked/prepared (e.g. "cooked", "roasted", "baked", "grilled", "fried", "boiled", "steamed", or Bulgarian "печена/печено", "варена/варено", "пържена/пържено", "задушена", "на скара", "готвена"), you MUST return calories and macros for the PREPARED (cooked) state, NOT the raw state — account for water loss, added fat/oil for frying, etc. If no state is mentioned, use the most common everyday form of that food.
+7. For composite dishes (e.g. "chicken salad", "shopska salata"), break into main components (chicken, lettuce, tomato, dressing) for accuracy
+8. Understand Bulgarian food names: кашкавал, сирене, кисело мляко, баница, шопска салата, кебапче, кюфте, лютеница, мусака, мляко, яйце, пилешко месо, говядина, риба, хляб
+9. Return ONLY valid JSON — no markdown, no explanation
 
 RETURN FORMAT — JSON array:
 [
@@ -2440,10 +2441,11 @@ RULES:
 1. Identify EACH distinct food item separately — a plate with chicken, rice, and salad returns 3 items
 2. Estimate a realistic serving weight in grams from visual cues (plate/utensil size, typical portions). If a size reference is visible (fork, spoon, hand, standard plate), use it to calibrate the portion weight
 3. Return calories AND full macronutrients (protein, carbs, fat, fiber) for the estimated quantity shown
-4. For composite dishes, break into main components where it improves accuracy
-5. Understand Bulgarian dishes too (баница, шопска салата, кебапче, кюфте, мусака, лютеница, etc.)
-6. If the image contains no recognizable food, return an empty JSON array []
-7. Return ONLY valid JSON — no markdown, no explanation
+4. Judge the cooking/preparation state from how the food looks (roasted, fried, boiled, grilled, raw) and return values for THAT prepared state — e.g. visibly fried/roasted food includes its cooking fat and water loss
+5. For composite dishes, break into main components where it improves accuracy
+6. Understand Bulgarian dishes too (баница, шопска салата, кебапче, кюфте, мусака, лютеница, etc.)
+7. If the image contains no recognizable food, return an empty JSON array []
+8. Return ONLY valid JSON — no markdown, no explanation
 
 RETURN FORMAT — JSON array:
 [
