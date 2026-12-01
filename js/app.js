@@ -1138,6 +1138,15 @@
                                 '<label for="editCalories">Calories</label>' +
                                 '<input type="number" class="form-input" id="editCalories" value="' + entry.calories + '" min="0" required>' +
                             '</div>' +
+                            '<div class="form-group">' +
+                                '<label for="editMeal">Meal</label>' +
+                                '<select class="form-select" id="editMeal" style="width: 100%;">' +
+                                    '<option value="breakfast"' + (entry.meal === 'breakfast' ? ' selected' : '') + '>🍳 Breakfast</option>' +
+                                    '<option value="lunch"' + (entry.meal === 'lunch' ? ' selected' : '') + '>🍽️ Lunch</option>' +
+                                    '<option value="snack"' + ((entry.meal === 'snack' || !entry.meal) ? ' selected' : '') + '>🍎 Snack</option>' +
+                                    '<option value="dinner"' + (entry.meal === 'dinner' ? ' selected' : '') + '>🌙 Dinner</option>' +
+                                '</select>' +
+                            '</div>' +
                             '<div class="form-row">' +
                                 '<div class="form-group" style="flex: 1;">' +
                                     '<label for="editProtein">Protein (g)</label>' +
@@ -1233,6 +1242,7 @@
                 name: document.getElementById('editFoodName').value.trim(),
                 quantity: parseFloat(quantityInput.value) || 1,
                 unit: document.getElementById('editUnit').value,
+                meal: document.getElementById('editMeal').value,
                 calories: parseInt(caloriesInput.value, 10) || 0,
                 protein: parseFloat(proteinInput.value) || 0,
                 carbs: parseFloat(carbsInput.value) || 0,
