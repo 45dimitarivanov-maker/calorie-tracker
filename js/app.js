@@ -1548,10 +1548,14 @@ RULES:
 3. Return calories AND full macronutrients (protein, carbs, fat, fiber) for the total quantity described
 4. If the user specifies a quantity (e.g. "2 eggs", "100g rice"), use it exactly
 5. If no quantity is given, assume one typical serving
-6. COOKING STATE: If the user indicates the food is cooked/prepared (e.g. "cooked", "roasted", "baked", "grilled", "fried", "boiled", "steamed", or Bulgarian "печена/печено", "варена/варено", "пържена/пържено", "задушена", "на скара", "готвена"), you MUST return calories and macros for the PREPARED (cooked) state, NOT the raw state — account for water loss, added fat/oil for frying, etc. If no state is mentioned, use the most common everyday form of that food.
-7. For composite dishes (e.g. "chicken salad", "shopska salata"), break into main components (chicken, lettuce, tomato, dressing) for accuracy
-8. Understand Bulgarian food names: кашкавал, сирене, кисело мляко, баница, шопска салата, кебапче, кюфте, лютеница, мусака, мляко, яйце, пилешко месо, говядина, риба, хляб
-9. Return ONLY valid JSON — no markdown, no explanation
+6. COOKING STATE: If the user indicates the food is cooked/prepared (e.g. "cooked", "roasted", "baked", "grilled", "fried", "boiled", "steamed", "sous-vide", or Bulgarian "печена/печено", "варена/варено", "пържена/пържено", "задушена", "на скара", "готвена", "сувид"), you MUST return calories and macros for the PREPARED (cooked) state, NOT the raw state — account for water loss (which CONCENTRATES protein per gram), plus any added fat/oil for frying.
+7. MEAT DEFAULT: For meat, poultry and fish, assume the weight the user gives is the COOKED weight UNLESS they explicitly say "raw"/"сурово". Cooked meat loses water, so protein per 100g is markedly higher than raw. Use realistic COOKED values, e.g.:
+   - Cooked/grilled/roasted/sous-vide chicken breast ≈ 30–33g protein, 3.5–6g fat, 165–190 kcal per 100g (so 220g ≈ 68–72g protein, not ~48g)
+   - Cooked lean beef ≈ 28–31g protein per 100g; cooked white fish ≈ 22–26g protein per 100g
+   - Only use the lower raw figures (chicken breast raw ≈ 22–23g protein/100g) when the user explicitly says the weight is raw.
+8. For composite dishes (e.g. "chicken salad", "shopska salata"), break into main components (chicken, lettuce, tomato, dressing) for accuracy
+9. Understand Bulgarian food names: кашкавал, сирене, кисело мляко, баница, шопска салата, кебапче, кюфте, лютеница, мусака, мляко, яйце, пилешко месо, говядина, риба, хляб
+10. Return ONLY valid JSON — no markdown, no explanation
 
 RETURN FORMAT — JSON array:
 [
